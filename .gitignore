@@ -3,3 +3,5 @@ storybook/
 debug-storybook.log
 package-lock.json
 .cursor/
+resources/[[]qrp[]]/qrp-radio/assets/*.mp3
+resources/[[]qrp[]]/qrp-auth/nui/loading/assets/*.mp3

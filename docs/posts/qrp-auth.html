@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>qrp-auth · Журнал qRP</title>
+    <link rel="icon" href="../assets/qrp-logo.svg" />
+    <link rel="stylesheet" href="../assets/journal.css" />
+  </head>
+  <body>
+    <div class="journal">
+      <a class="back" href="../index.html">Журнал</a>
+      <header class="mast">
+        <img class="logo" src="../assets/qrp-logo.svg" alt="qRP" />
+        <div>
+          <p class="kicker"><i></i> qrp-auth</p>
+          <h1>Вход и загрузка</h1>
+          <hr class="rule" />
+        </div>
+      </header>
+      <article class="prose">
+        <p>qrp-auth — ресурс входа. Его нельзя отключить: будущая админка получит отказ, а ядро включит ресурс снова, если его остановить.</p>
+        <p>Субмодуль <strong>loading</strong> — это экран подключения. Логотип он берёт из qrp-core. Радио и новости стоят на том же уровне, что и знак.</p>
+        <p>Форма радио появляется, только когда включён qrp-radio. Форма новостей — только когда включён qrp-news.</p>
+        <p class="en">qrp-auth cannot be turned off. Its loading submodule is the connection screen, with the logo from qrp-core and the radio and news forms beside it.</p>
+      </article>
+    </div>
+  </body>
+</html>

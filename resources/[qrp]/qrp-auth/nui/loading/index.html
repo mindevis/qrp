@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>qRP</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="qrp-load">
+      <div class="qrp-load__scene" aria-hidden="true">
+        <img id="load-scene" src="./assets/city.jpg" alt="" />
+      </div>
+      <div class="qrp-load__veil" aria-hidden="true"></div>
+      <div class="qrp-load__brand">
+        <img class="qrp-load__logo" id="qrp-logo" src="./assets/qrp-logo.svg" alt="qRP" />
+      </div>
+      <div class="qrp-rail">
+        <div class="qrp-player" id="load-radio" aria-label="qRP FM">
+          <div class="qrp-player__station">
+            <span class="qrp-player__live"><i></i><span id="radio-live">В эфире</span></span>
+            <p class="qrp-player__name" id="radio-name">qRP FM</p>
+          </div>
+          <p class="qrp-player__now" id="track-title"></p>
+          <div class="qrp-player__transport" role="group">
+            <button type="button" id="track-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
+            <button type="button" class="qrp-player__toggle" id="track-toggle"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+            <button type="button" id="track-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
+          </div>
+          <div class="qrp-player__row">
+            <span id="track-now">0:00</span>
+            <div class="qrp-player__track" aria-hidden="true"><div class="qrp-player__fill" id="track-fill"></div></div>
+            <span id="track-dur">0:00</span>
+          </div>
+        </div>
+        <section class="qrp-news" id="load-news-panel" aria-labelledby="load-news-title">
+          <div class="qrp-news__head">
+            <h2 id="load-news-title">Новости</h2>
+            <button type="button" class="qrp-news__hide" id="load-news-hide" aria-pressed="false">
+              <svg class="icon-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A11 11 0 0 1 12 5c7 0 11 7 11 7a18 18 0 0 1-4.2 4.6M6.1 6.1C3.5 7.8 1.7 10.2 1 12c0 0 4 7 11 7a11 11 0 0 0 4.3-.9"/></svg>
+              <svg class="icon-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <ol id="load-news"><li>Читаем журнал…</li></ol>
+        </section>
+      </div>
+      <div class="qrp-offer" id="load-offer" aria-hidden="true">
+        <span id="offer-before">Нажмите</span>
+        <kbd id="offer-key">Enter</kbd>
+        <span id="offer-after">чтобы продолжить</span>
+      </div>
+      <div class="qrp-load__foot">
+        <div class="qrp-load__main">
+          <h1 class="qrp-load__status" id="load-status">Подключение к серверу</h1>
+          <p class="qrp-load__detail" id="load-detail">При первом входе загрузка может занять больше времени.</p>
+          <div class="qrp-load__meter">
+            <div class="qrp-load__meter-top">
+              <span id="load-progress-label">Загрузка</span>
+              <strong id="load-percent">0%</strong>
+            </div>
+            <div class="qrp-load__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="qrp-load__fill" id="load-fill"></div>
+            </div>
+            <ol class="qrp-load__stages">
+              <li class="is-current">Подключение</li>
+              <li>Файлы</li>
+              <li>Мир</li>
+              <li>Вход</li>
+            </ol>
+            <div class="qrp-load__meta">
+              <span><span id="load-files-label">Загружено файлов</span> <strong id="load-files">0</strong> <span id="load-of">из</span> <strong id="load-total">0</strong></span>
+              <span id="load-world">Подготовка мира</span>
+            </div>
+          </div>
+        </div>
+        <div class="qrp-lang" data-locale="ru" role="group">
+          <span class="qrp-lang__thumb" aria-hidden="true"></span>
+          <button type="button" id="lang-ru" aria-pressed="true">Русский</button>
+          <button type="button" id="lang-en" aria-pressed="false">English</button>
+        </div>
+        <aside class="hint">
+          <div class="hint-key"><kbd id="hint-key">F1</kbd><span id="hint-title">Всё под рукой</span></div>
+          <p id="hint-text">Меню персонажа, настройки и инвентарь — в одном месте.</p>
+          <div class="hint-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+        </aside>
+      </div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
