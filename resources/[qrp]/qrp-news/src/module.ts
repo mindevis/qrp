@@ -15,7 +15,7 @@ export const qrpNews = {
     {
       id: "github-pages",
       kind: "github-pages" as const,
-      url: "https://mindevis.github.io/qrp/",
+      url: "https://mindevis.github.io/QRP/",
     },
   ],
   items: [] as NewsItem[],

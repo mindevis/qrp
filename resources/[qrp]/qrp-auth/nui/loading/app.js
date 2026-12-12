@@ -21,7 +21,7 @@
           {
             id: "github-pages",
             kind: "github-pages",
-            url: "https://mindevis.github.io/qrp/"
+            url: "https://mindevis.github.io/QRP/"
           }
         ],
         items: []
