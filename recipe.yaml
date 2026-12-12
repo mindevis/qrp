@@ -1,0 +1,64 @@
+$onesync: on
+name: QRP
+version: "1.0.0"
+author: mindevis
+
+tasks:
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    ref: master
+    subpath: resources
+    dest: "./resources/[cfx-default]"
+
+  - action: download_github
+    src: https://github.com/mindevis/QRP
+    ref: main
+    subpath: resources
+    dest: ./resources
+
+  - action: download_file
+    url: https://github.com/overextended/oxmysql/releases/download/v2.14.4/oxmysql.zip
+    path: ./tmp/oxmysql.zip
+
+  - action: unzip
+    src: ./tmp/oxmysql.zip
+    dest: "./resources/[ox]"
+
+  - action: download_github
+    src: https://github.com/Bob74/bob74_ipl
+    ref: "2.7.1"
+    dest: "./resources/[standalone]/bob74_ipl"
+
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: main
+    dest: "./resources/[voice]/pma-voice"
+
+  - action: remove_path
+    path: ./tmp
+
+  - action: connect_database
+
+  - action: download_github
+    src: https://github.com/mindevis/QRP
+    ref: main
+    dest: ./tmp/qrp
+
+  - action: move_path
+    src: ./tmp/qrp/server.cfg
+    dest: ./server.cfg
+
+  - action: move_path
+    src: ./tmp/qrp/permissions.cfg
+    dest: ./permissions.cfg
+
+  - action: move_path
+    src: ./tmp/qrp/misc.cfg
+    dest: ./misc.cfg
+
+  - action: move_path
+    src: ./tmp/qrp/voice.cfg
+    dest: ./voice.cfg
+
+  - action: remove_path
+    path: ./tmp/qrp
