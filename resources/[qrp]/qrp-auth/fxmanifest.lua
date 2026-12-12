@@ -9,15 +9,18 @@ version '1.0.0'
 dependency 'qrp-core'
 
 loadscreen 'nui/loading/index.html'
+loadscreen_manual_shutdown 'yes'
 loadscreen_cursor 'yes'
 
 files {
   'nui/loading/index.html',
   'nui/loading/style.css',
+  'nui/loading/enter.css',
   'nui/loading/app.js',
   'nui/loading/assets/city.jpg',
   'nui/loading/assets/qrp-logo.svg',
   'nui/loading/assets/qrp-fm.mp3',
 }
 
+client_script 'dist/client.js'
 server_script 'dist/server.js'

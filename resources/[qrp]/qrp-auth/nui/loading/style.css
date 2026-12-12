@@ -28,6 +28,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: #070708; }
 .qrp-load * { box-sizing: border-box; }
 .qrp-load[data-radio="off"] #load-radio,
 .qrp-load[data-news="off"] #load-news-panel { display: none; }
+.qrp-load[data-radio="off"] #load-news-panel { grid-row: 1; }
 .qrp-load__scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .qrp-load__scene img {
   position: absolute;
@@ -121,6 +122,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: #070708; }
 .qrp-player.is-off .qrp-player__live i { background: var(--qrp-border); }
 .qrp-player__name, .qrp-player__now { margin: 0; }
 .qrp-player__name { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.qrp-rp { color: var(--qrp-accent); }
 .qrp-player__now { color: var(--qrp-text-muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .qrp-player__row {
   display: grid;
@@ -151,7 +153,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: #070708; }
 .qrp-player__toggle .icon-play { display: none; }
 .qrp-player.is-off .qrp-player__toggle .icon-pause { display: none; }
 .qrp-player.is-off .qrp-player__toggle .icon-play { display: block; }
-.qrp-news { max-height: calc(100vh - 500px); overflow: auto; }
+.qrp-news { overflow: visible; }
 .qrp-news__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .qrp-news h2 { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
 .qrp-news__hide {
@@ -170,7 +172,16 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: #070708; }
 .qrp-news.is-hidden .icon-hide, .qrp-news:not(.is-hidden) .icon-show { display: none; }
 .qrp-news.is-hidden { width: auto; justify-self: start; padding: 0; background: transparent; border: 0; overflow: visible; }
 .qrp-news.is-hidden h2, .qrp-news.is-hidden ol { display: none; }
-.qrp-news ol { list-style: none; margin: 8px 0 0; padding: 0; }
+.qrp-news ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: calc(3 * (14px * 1.4 + 21px));
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.qrp-news ol::-webkit-scrollbar { width: 0; height: 0; }
 .qrp-news li { padding: 10px 0; border-top: 1px solid var(--qrp-border); font-size: 14px; line-height: 1.4; }
 .qrp-load__foot {
   position: absolute;

@@ -1,3 +1,4 @@
+import { qrpAuthSession } from "./auth/module";
 import { qrpAuthLoading } from "./loading/module";
 
 export const qrpAuth = {
@@ -6,5 +7,6 @@ export const qrpAuth = {
   enabled: true,
   modules: {
     loading: qrpAuthLoading,
+    auth: qrpAuthSession,
   },
 } as const;

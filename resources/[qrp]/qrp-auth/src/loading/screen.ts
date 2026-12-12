@@ -1,40 +1,13 @@
+import { bindLogin, type LoginView } from "../auth/view";
 import { qrpNews, type NewsItem, type NewsSource } from "../../../qrp-news/src/module";
 import { qrpRadio, type RadioTrack } from "../../../qrp-radio/src/module";
-
-type LocaleId = "ru" | "en";
-type Hint = readonly [string, string, string];
-
-type Locale = {
-  detail: string;
-  files: string;
-  world: string;
-  of: string;
-  onAir: string;
-  offAir: string;
-  play: string;
-  pause: string;
-  prev: string;
-  next: string;
-  player: string;
-  progress: string;
-  language: string;
-  hintLabel: string;
-  news: string;
-  hideNews: string;
-  showNews: string;
-  newsLoading: string;
-  newsEmpty: string;
-  enterBefore: string;
-  enterKey: string;
-  enterAfter: string;
-  hints: readonly Hint[];
-  stages: readonly string[];
-  status: readonly string[];
-};
+import { locales, type LocaleId } from "./copy";
+import { sceneMotion, trackScene } from "./scene";
 
 type Handover = {
   radio?: Partial<typeof qrpRadio>;
   news?: Partial<typeof qrpNews>;
+  login?: LoginView;
 };
 
 declare global {
@@ -42,71 +15,6 @@ declare global {
     nuiHandoverData?: Handover;
   }
 }
-
-const locales: Record<LocaleId, Locale> = {
-  ru: {
-    detail: "При первом входе загрузка может занять больше времени.",
-    files: "Загружено файлов",
-    world: "Подготовка мира",
-    of: "из",
-    onAir: "В эфире",
-    offAir: "Не в эфире",
-    play: "Играть",
-    pause: "Пауза",
-    prev: "Предыдущий трек",
-    next: "Следующий трек",
-    player: "Плеер",
-    progress: "Загрузка",
-    language: "Язык",
-    hintLabel: "Подсказка",
-    news: "Новости",
-    hideNews: "Скрыть новости",
-    showNews: "Показать новости",
-    newsLoading: "Читаем журнал…",
-    newsEmpty: "Журнал на GitHub Pages сейчас недоступен.",
-    enterBefore: "Нажмите",
-    enterKey: "Enter",
-    enterAfter: "чтобы продолжить",
-    hints: [
-      ["F1", "Всё под рукой", "Меню персонажа, настройки и инвентарь — в одном месте."],
-      ["TAB", "Быстрый доступ", "Нажмите TAB в игре, чтобы сразу открыть инвентарь."],
-      ["T", "Начните разговор", "Нажмите T в игре, чтобы открыть чат."],
-    ],
-    stages: ["Подключение", "Файлы", "Мир", "Вход"],
-    status: ["Подключение к серверу", "Загрузка файлов", "Подготовка мира", "Ожидание входа"],
-  },
-  en: {
-    detail: "The first time you join, loading can take longer.",
-    files: "Files loaded",
-    world: "Preparing the world",
-    of: "of",
-    onAir: "On air",
-    offAir: "Off air",
-    play: "Play",
-    pause: "Pause",
-    prev: "Previous track",
-    next: "Next track",
-    player: "Player",
-    progress: "Loading",
-    language: "Language",
-    hintLabel: "Hint",
-    news: "News",
-    hideNews: "Hide news",
-    showNews: "Show news",
-    newsLoading: "Reading the journal…",
-    newsEmpty: "The GitHub Pages journal is unavailable.",
-    enterBefore: "Press",
-    enterKey: "Enter",
-    enterAfter: "to continue",
-    hints: [
-      ["F1", "Everything at hand", "Character menu, settings, and inventory are in one place."],
-      ["TAB", "Quick access", "Press TAB in game to open the inventory right away."],
-      ["T", "Start a conversation", "Press T in game to open the chat."],
-    ],
-    stages: ["Connection", "Files", "World", "Sign in"],
-    status: ["Connecting to the server", "Downloading files", "Preparing the world", "Waiting for sign in"],
-  },
-};
 
 function node<T extends Element>(selector: string, kind: new () => T): T {
   const found = document.querySelector(selector);
@@ -128,9 +36,21 @@ const newsState = {
   items: handover.news?.items ?? qrpNews.items,
 };
 
+function previewEnabled(name: string, fallback: boolean) {
+  if (!preview) return fallback;
+  const value = new URLSearchParams(location.search).get(name);
+  if (value === "on") return true;
+  if (value === "off") return false;
+  return fallback;
+}
+
+const playableTracks = radioState.tracks.filter((item) => item.file.trim() !== "");
+const radioEnabled = previewEnabled("radio", radioState.enabled);
+const newsEnabled = previewEnabled("news", newsState.enabled);
+const radioOn = radioEnabled && playableTracks.length > 0;
 const screen = node(".qrp-load", HTMLElement);
-screen.dataset.radio = radioState.enabled ? "on" : "off";
-screen.dataset.news = newsState.enabled ? "on" : "off";
+screen.dataset.radio = radioOn ? "on" : "off";
+screen.dataset.news = newsEnabled ? "on" : "off";
 node("#qrp-logo", HTMLImageElement).src = preview
   ? "/qrp/qrp-core/nui/assets/qrp-logo.svg"
   : "./assets/qrp-logo.svg";
@@ -260,30 +180,9 @@ window.setInterval(() => {
   paint();
 }, 4200);
 
-let targetX = 0;
-let targetY = 0;
-let currentX = 0;
-let currentY = 0;
-const onPointer = (event: PointerEvent) => {
-  const rect = screen.getBoundingClientRect();
-  targetX = ((event.clientX - rect.left) / rect.width - 0.5) * -46;
-  targetY = ((event.clientY - rect.top) / rect.height - 0.5) * -28;
-};
-screen.addEventListener("pointermove", onPointer);
-screen.addEventListener("pointerleave", () => {
-  targetX = 0;
-  targetY = 0;
-});
-const sceneFrame = () => {
-  currentX += (targetX - currentX) * 0.07;
-  currentY += (targetY - currentY) * 0.07;
-  const drift = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.sin(performance.now() / 4200) * 6;
-  scene.style.transform = `translate3d(${currentX + drift}px, ${currentY}px, 0)`;
-  requestAnimationFrame(sceneFrame);
-};
-requestAnimationFrame(sceneFrame);
+trackScene(scene, screen, sceneMotion(preview), preview);
 
-if (newsState.enabled) {
+if (newsEnabled) {
   const pages = newsState.sources.find((source: NewsSource): source is Extract<NewsSource, { kind: "github-pages" }> => source.kind === "github-pages");
   const loadJournal = async () => {
     if (!pages) {
@@ -315,7 +214,34 @@ if (newsState.enabled) {
   void loadJournal();
 }
 
-if (radioState.enabled && radioState.tracks.length) {
+type PreviewTrack = { title: string; src: string };
+
+type PreviewRadio = {
+  audio: HTMLAudioElement;
+  booted: boolean;
+  soundOn: boolean;
+  title: string;
+  tracks: PreviewTrack[];
+  trackIndex: number;
+  onEnded?: () => void;
+};
+
+function previewRadio(): PreviewRadio | null {
+  if (!preview) return null;
+  try {
+    const host = window.parent as Window & { __qrpRadio?: PreviewRadio };
+    if (!host || host === window) return null;
+    if (!host.__qrpRadio) {
+      const HostAudio = (host as unknown as { Audio: typeof Audio }).Audio;
+      host.__qrpRadio = { audio: new HostAudio(), booted: false, soundOn: false, title: "", tracks: [], trackIndex: 0 };
+    }
+    return host.__qrpRadio;
+  } catch {
+    return null;
+  }
+}
+
+if (radioOn) {
   const radio = node("#load-radio", HTMLElement);
   const radioLive = node("#radio-live", HTMLElement);
   const trackTitle = node("#track-title", HTMLElement);
@@ -327,17 +253,60 @@ if (radioState.enabled && radioState.tracks.length) {
   const trackNext = node("#track-next", HTMLButtonElement);
   const transport = node(".qrp-player__transport", HTMLElement);
   const radioName = node("#radio-name", HTMLElement);
-  radioName.textContent = radioState.station || "qRP FM";
+  const station = radioState.station || "qRP FM";
+  const markAt = station.indexOf("qRP");
+  radioName.replaceChildren();
+  if (markAt < 0) radioName.textContent = station;
+  else {
+    const rp = document.createElement("span");
+    rp.className = "qrp-rp";
+    rp.textContent = "RP";
+    radioName.append(station.slice(0, markAt + 1), rp, station.slice(markAt + 3));
+  }
   radio.setAttribute("aria-label", radioState.station || "qRP FM");
-  const tracks = radioState.tracks.map((item: RadioTrack) => ({
+  const tracks = playableTracks.map((item: RadioTrack) => ({
     title: item.title,
     src: preview ? `/qrp/qrp-radio/${item.file}` : `./assets/${item.file.split("/").pop() ?? item.file}`,
   }));
-  let trackIndex = 0;
-  let soundOn = false;
-  const music = new Audio(tracks[0]?.src ?? "");
-  music.loop = tracks.length === 1;
-  music.volume = Number(radioState.volume) || 0.45;
+  const shared = previewRadio();
+  const music = shared?.audio ?? new Audio();
+  const first = tracks[0];
+  const fresh = !shared?.booted;
+  if (fresh && first) {
+    music.src = first.src;
+    music.volume = Number(radioState.volume) || 0.45;
+    if (shared) {
+      shared.booted = true;
+      shared.title = first.title;
+    }
+  }
+  music.loop = false;
+  if (shared) {
+    shared.tracks = tracks;
+    shared.onEnded ??= () => {
+      const list = shared.tracks ?? [];
+      if (list.length > 1) {
+        shared.trackIndex = (shared.trackIndex + 1) % list.length;
+        const next = list[shared.trackIndex];
+        if (!next) {
+          shared.soundOn = false;
+          return;
+        }
+        shared.title = next.title;
+        shared.soundOn = true;
+        music.src = next.src;
+        void music.play().catch(() => {
+          shared.soundOn = false;
+        });
+        return;
+      }
+      shared.soundOn = false;
+      music.pause();
+    };
+    music.onended = shared.onEnded;
+  }
+  let trackIndex = shared?.trackIndex ?? 0;
+  let soundOn = shared?.soundOn ?? false;
   const clock = (seconds: number) => {
     if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
     const whole = Math.floor(seconds);
@@ -358,10 +327,11 @@ if (radioState.enabled && radioState.tracks.length) {
     transport.setAttribute("aria-label", text.player);
     trackPrev.setAttribute("aria-label", text.prev);
     trackNext.setAttribute("aria-label", text.next);
-    toggleBtn.setAttribute("aria-label", soundOn ? text.pause : text.play);
-    trackTitle.textContent = tracks[trackIndex]?.title ?? "";
-    radio.classList.toggle("is-off", !soundOn);
-    radioLive.textContent = soundOn ? text.onAir : text.offAir;
+    const onAir = shared ? shared.soundOn && !music.paused : soundOn;
+    toggleBtn.setAttribute("aria-label", onAir ? text.pause : text.play);
+    trackTitle.textContent = shared?.title || tracks[trackIndex]?.title || "";
+    radio.classList.toggle("is-off", !onAir);
+    radioLive.textContent = onAir ? text.onAir : text.offAir;
   };
   const paintScreen = paint;
   paint = () => {
@@ -380,6 +350,7 @@ if (radioState.enabled && radioState.tracks.length) {
       music.pause();
       soundOn = false;
     }
+    if (shared) shared.soundOn = soundOn;
     paint();
   };
   const showTrack = (index: number) => {
@@ -388,6 +359,10 @@ if (radioState.enabled && radioState.tracks.length) {
     if (!next) return;
     if (!music.src.endsWith(next.src)) music.src = next.src;
     else music.currentTime = 0;
+    if (shared) {
+      shared.trackIndex = trackIndex;
+      shared.title = next.title;
+    }
     void setMusic(true);
   };
   toggleBtn.addEventListener("click", () => {
@@ -395,8 +370,22 @@ if (radioState.enabled && radioState.tracks.length) {
   });
   trackPrev.addEventListener("click", () => showTrack(trackIndex - 1));
   trackNext.addEventListener("click", () => showTrack(trackIndex + 1));
-  void setMusic(true);
-  window.addEventListener("pagehide", () => music.pause());
+  if (!shared) {
+    music.addEventListener("ended", () => {
+      if (tracks.length > 1) showTrack(trackIndex + 1);
+      else {
+        soundOn = false;
+        paint();
+      }
+    });
+  } else music.addEventListener("ended", () => paint());
+  if (fresh) void setMusic(true);
+  else paint();
+  window.addEventListener("pagehide", () => {
+    music.removeEventListener("timeupdate", paintTrack);
+    music.removeEventListener("loadedmetadata", paintTrack);
+    if (!shared) music.pause();
+  });
 }
 
 newsHide.addEventListener("click", () => {
@@ -411,6 +400,10 @@ langRu.addEventListener("click", () => {
 });
 langEn.addEventListener("click", () => {
   locale = "en";
+  paint();
+});
+bindLogin(screen, () => screen.classList.contains("is-ready"), () => handover.login, () => locale, (next) => {
+  locale = next;
   paint();
 });
 paint();

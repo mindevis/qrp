@@ -21,24 +21,34 @@
       </header>
       <main class="rail">
         <article class="card">
-          <p class="meta">12 декабря 2026 · qrp-core</p>
-          <h2><a href="posts/qrp-core.html">Появился модуль qrp-core</a></h2>
-          <p>В ядре лежит логотип qRP. Экран загрузки берёт его оттуда.</p>
+          <p class="meta">12 декабря 2026 · qrp-database</p>
+          <h2><a href="posts/qrp-database.html">Появился модуль qrp-database</a></h2>
+          <p>С PostgreSQL говорит только ядро. Пустая схема лежит в sql/schema.sql.</p>
         </article>
         <article class="card">
           <p class="meta">12 декабря 2026 · qrp-auth</p>
-          <h2><a href="posts/qrp-auth.html">qrp-auth включает субмодуль loading</a></h2>
-          <p>Экран подключения живёт во входе и его нельзя выключить.</p>
+          <h2><a href="posts/qrp-login.html">Форма входа работает через ядро</a></h2>
+          <p>Enter открывает вход на экране загрузки. Новый аккаунт записывается по кнопке «Войти».</p>
+        </article>
+        <article class="card">
+          <p class="meta">12 декабря 2026 · qrp-core</p>
+          <h2><a href="posts/qrp-core.html">Ядро отдаёт данные модулям</a></h2>
+          <p>Загрузка и вход спрашивают ядро. Ядро само собирает радио, новости и аккаунт.</p>
+        </article>
+        <article class="card">
+          <p class="meta">12 декабря 2026 · qrp-auth</p>
+          <h2><a href="posts/qrp-auth.html">qrp-auth включает загрузку и вход</a></h2>
+          <p>Оба экрана живут в одном ресурсе, и его нельзя выключить.</p>
         </article>
         <article class="card">
           <p class="meta">12 декабря 2026 · qrp-radio</p>
-          <h2><a href="posts/qrp-radio.html">На загрузке играет qrp-radio</a></h2>
-          <p>Станция qRP FM. Если модуль выключен, формы радио на загрузке нет.</p>
+          <h2><a href="posts/qrp-radio.html">qRP FM выключено, пока нет файла трека</a></h2>
+          <p>Форма радио появляется, когда модуль включён и у трека есть файл.</p>
         </article>
         <article class="card">
           <p class="meta">12 декабря 2026 · qrp-news</p>
-          <h2><a href="posts/qrp-news.html">Новости читает модуль qrp-news</a></h2>
-          <p>По умолчанию журнал — эта страница. Свой источник можно будет добавить позже.</p>
+          <h2><a href="posts/qrp-news.html">Новости на загрузке выключены</a></h2>
+          <p>Когда модуль включён, журнал — эта страница. Без радио новости встают на его место.</p>
         </article>
       </main>
     </div>

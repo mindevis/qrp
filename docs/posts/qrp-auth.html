@@ -14,15 +14,15 @@
         <img class="logo" src="../assets/qrp-logo.svg" alt="qRP" />
         <div>
           <p class="kicker"><i></i> qrp-auth</p>
-          <h1>Вход и загрузка</h1>
+          <h1>Загрузка и вход</h1>
           <hr class="rule" />
         </div>
       </header>
       <article class="prose">
         <p>qrp-auth — ресурс входа. Его нельзя отключить: будущая админка получит отказ, а ядро включит ресурс снова, если его остановить.</p>
-        <p>Субмодуль <strong>loading</strong> — это экран подключения. Логотип он берёт из qrp-core. Радио и новости стоят на том же уровне, что и знак.</p>
-        <p>Форма радио появляется, только когда включён qrp-radio. Форма новостей — только когда включён qrp-news.</p>
-        <p class="en">qrp-auth cannot be turned off. Its loading submodule is the connection screen, with the logo from qrp-core and the radio and news forms beside it.</p>
+        <p>Субмодуль <strong>loading</strong> — экран подключения. Логотип он берёт из qrp-core. Радио и новости стоят на том же уровне, что и знак.</p>
+        <p>Субмодуль <strong>auth</strong> — форма входа на этом же экране. Данные для обоих экранов приходят от ядра.</p>
+        <p class="en">qrp-auth cannot be turned off. Loading and the login form share one screen, and both ask the core for their data.</p>
       </article>
     </div>
   </body>

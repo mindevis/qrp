@@ -10,7 +10,7 @@ export type NewsItem = {
 export const qrpNews = {
   id: "qrp-news",
   disableable: true,
-  enabled: true,
+  enabled: false,
   sources: [
     {
       id: "github-pages",

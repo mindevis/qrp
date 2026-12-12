@@ -16,14 +16,6 @@ tasks:
     subpath: resources
     dest: ./resources
 
-  - action: download_file
-    url: https://github.com/overextended/oxmysql/releases/download/v2.14.4/oxmysql.zip
-    path: ./tmp/oxmysql.zip
-
-  - action: unzip
-    src: ./tmp/oxmysql.zip
-    dest: "./resources/[ox]"
-
   - action: download_github
     src: https://github.com/Bob74/bob74_ipl
     ref: "2.7.1"
@@ -33,11 +25,6 @@ tasks:
     src: https://github.com/AvarianKnight/pma-voice
     ref: main
     dest: "./resources/[voice]/pma-voice"
-
-  - action: remove_path
-    path: ./tmp
-
-  - action: connect_database
 
   - action: download_github
     src: https://github.com/mindevis/QRP

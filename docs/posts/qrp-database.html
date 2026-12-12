@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>qrp-database · Журнал qRP</title>
+    <link rel="icon" href="../assets/qrp-logo.svg" />
+    <link rel="stylesheet" href="../assets/journal.css" />
+  </head>
+  <body>
+    <div class="journal">
+      <a class="back" href="../index.html">Журнал</a>
+      <header class="mast">
+        <img class="logo" src="../assets/qrp-logo.svg" alt="qRP" />
+        <div>
+          <p class="kicker"><i></i> qrp-database</p>
+          <h1>База PostgreSQL</h1>
+          <hr class="rule" />
+        </div>
+      </header>
+      <article class="prose">
+        <p>Модуль qrp-database — драйвер PostgreSQL. С базой говорит только ядро. Остальные модули получают уже готовые данные.</p>
+        <p>Ресурс выключить нельзя. Пустую базу можно собрать файлом <strong>sql/schema.sql</strong>: в нём таблицы аккаунтов и персонажей, без строк.</p>
+        <p class="en">qrp-database is the PostgreSQL driver, and only the core talks to it. sql/schema.sql imports the empty accounts and characters tables.</p>
+      </article>
+    </div>
+  </body>
+</html>

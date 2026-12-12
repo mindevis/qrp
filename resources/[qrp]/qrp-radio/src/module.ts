@@ -7,7 +7,7 @@ export type RadioTrack = {
 export const qrpRadio = {
   id: "qrp-radio",
   disableable: true,
-  enabled: true,
+  enabled: false,
   station: "qRP FM",
   volume: 0.45,
   tracks: [

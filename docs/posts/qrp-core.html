@@ -20,8 +20,9 @@
       </header>
       <article class="prose">
         <p>Модуль qrp-core хранит общий вид qRP и логотип <strong>qrp-logo.svg</strong>. Своего игрового окна у ядра нет: знак забирает экран загрузки.</p>
-        <p>Если ресурс входа останавливают, ядро поднимает его снова. Экран загрузки выключить нельзя.</p>
-        <p class="en">qrp-core keeps the shared look and the qRP logo. The loading screen inherits that mark, and the core starts auth again if it is stopped.</p>
+        <p>Загрузка и вход не ходят в базу сами. Они спрашивают ядро, а ядро собирает радио, новости, сессию FiveM и аккаунт.</p>
+        <p>Если ресурс входа останавливают, ядро поднимает его снова. Экран загрузки и форму входа выключить нельзя.</p>
+        <p class="en">qrp-core keeps the shared look and answers loading and login. It is the only module that talks to the database.</p>
       </article>
     </div>
   </body>
