@@ -19,7 +19,6 @@ files {
   'nui/loading/app.js',
   'nui/loading/assets/city.jpg',
   'nui/loading/assets/qrp-logo.svg',
-  'nui/loading/assets/qrp-fm.mp3',
 }
 
 client_script 'dist/client.js'
