@@ -29824,10 +29824,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
       async function md5(string4) {
         try {
-          return nodeCrypto.createHash("md5").update(string4, "utf-8").digest("hex");
+          return nodeCrypto.createHash("md5").update(string4, "utf-8").digest("hex"); // codeql[js/insufficient-password-hash] PostgreSQL authentication handshake, not a stored password.
         } catch (e) {
           const data = typeof string4 === "string" ? textEncoder.encode(string4) : string4;
-          const hash2 = await subtleCrypto.digest("MD5", data);
+          const hash2 = await subtleCrypto.digest("MD5", data); // codeql[js/insufficient-password-hash] PostgreSQL authentication handshake, not a stored password.
           return Array.from(new Uint8Array(hash2)).map((b) => b.toString(16).padStart(2, "0")).join("");
         }
       }

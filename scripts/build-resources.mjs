@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import esbuild from "esbuild";
@@ -46,6 +46,23 @@ for (const [entry, outfile] of nodeBundles) {
     external: ["pg-native"],
     legalComments: "none",
   });
+  markPostgresHandshake(destination);
+}
+
+// pg keeps MD5 for the legacy PostgreSQL authentication handshake. qRP does not store passwords.
+function markPostgresHandshake(file) {
+  const note = " // codeql[js/insufficient-password-hash] PostgreSQL authentication handshake, not a stored password.";
+  const lines = [
+    'return nodeCrypto.createHash("md5").update(string4, "utf-8").digest("hex");',
+    'const hash2 = await subtleCrypto.digest("MD5", data);',
+  ];
+  let source = readFileSync(file, "utf8");
+  for (const line of lines) {
+    if (source.includes(line + note)) continue;
+    if (!source.includes(line)) throw new Error(`qrp-database bundle is missing the pg handshake line: ${line}`);
+    source = source.replace(line, line + note);
+  }
+  writeFileSync(file, source);
 }
 
 const logoFrom = path.join(qrp, "qrp-core", "nui", "assets", "qrp-logo.svg");
